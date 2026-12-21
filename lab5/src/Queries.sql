@@ -8,7 +8,7 @@ WITH purchase_operations AS (
     LEFT JOIN LoyaltyRule lr ON lr.RuleID = pra.RuleID
     JOIN Purchase p ON p.PurchaseID = COALESCE(bt.PurchaseID, pra.PurchaseID)
     WHERE bt.ProgressID IS NULL
-      AND bt.OperationType IN ('Начисление', 'Списание', 'Сторно')
+      AND bt.OperationType IN ('Начисление', 'Списание', 'СтSорно')
       AND (pra.RuleApplicationID IS NULL
            OR (pra.PurchaseID = p.PurchaseID
                AND (bt.OperationType = lr.OperationType OR bt.OperationType = 'Сторно')))
